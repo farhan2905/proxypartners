@@ -94,3 +94,23 @@ Major upgrade of the ALBATROS. marketing agency website from 12 to 16 sections, 
 - **No blue/indigo**: Strictly warm palette (coral #e83043, lime #e4fe7b, cream #f4f2ee, warm neutrals)
 - **Lint**: Passes with zero errors
 - **Runtime**: Page compiles and serves HTTP 200 with no errors
+---
+Task ID: 1
+Agent: Main Agent
+Task: Replace services section with vertical timeline layout matching agevia's "Making business magic in four moves" scroll-based design
+
+Work Log:
+- Read and analyzed the full page.tsx file (1569 lines) to understand structure
+- Created new `ServiceStepItem` component with scroll-based circle/line animations
+- Added `activeService` state tracking and `useCallback` import
+- Replaced horizontal scroll services section (lines 930-1050) with vertical timeline layout
+- Each service step features: numbered circle indicator, connecting vertical line, animated content reveal
+- Circles fill/change when scrolled into viewport center (using `useInView` with margin)
+- Sub-services animate in with staggered delays
+- Mobile responsive: circles hidden on mobile, content full-width
+
+Stage Summary:
+- Services section now uses vertical timeline with scroll-activated circle indicators
+- 6 services (Brand Strategy, Content Creation, Digital Marketing, Web & App Dev, AI & Automation, Data Analytics)
+- Each service reveals one-by-one as user scrolls, with circles and connecting lines animating
+- Build compiles with zero errors, dev server running on port 3000

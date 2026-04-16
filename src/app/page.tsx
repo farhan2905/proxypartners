@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
   Star,
@@ -191,6 +191,116 @@ function CountUp({ target, suffix = "", prefix = "", duration = 2000 }: { target
       {display}
       {suffix}
     </span>
+  );
+}
+
+
+
+/* Service timeline step item */
+function ServiceStepItem({ service, index, totalSteps, onInView }: {
+  service: typeof SERVICES[number];
+  index: number;
+  totalSteps: number;
+  onInView: (i: number) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const isCentered = useInView(ref, { once: false, margin: "-35% 0px -35% 0px" });
+  const contentInView = useInView(contentRef, { once: true, margin: "-80px" });
+
+  useEffect(() => {
+    if (isCentered) onInView(index);
+  }, [isCentered, index, onInView]);
+
+  return (
+    <div ref={ref} className="relative py-8 sm:py-10">
+      {/* Connector line to next step */}
+      {index < totalSteps - 1 && (
+        <div className="hidden md:block absolute left-[23px] top-[52px] bottom-0 w-px">
+          <div className="absolute inset-0 bg-[#0a0a0a]/8" />
+          <motion.div
+            className="absolute top-0 left-0 w-full bg-[#0a0a0a]/50"
+            initial={{ height: "0%" }}
+            animate={isCentered ? { height: "100%" } : { height: "0%" }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          />
+        </div>
+      )}
+
+      {/* Circle indicator */}
+      <motion.div
+        className="hidden md:flex absolute left-0 top-1 w-12 h-12 rounded-full border-2 items-center justify-center z-10"
+        initial={{ scale: 0.85, borderColor: "rgba(10,10,10,0.12)", backgroundColor: "transparent" }}
+        animate={isCentered ? {
+          scale: 1.2,
+          borderColor: "#0a0a0a",
+          backgroundColor: "#0a0a0a",
+        } : {
+          scale: 1,
+          borderColor: "rgba(10,10,10,0.12)",
+          backgroundColor: "transparent",
+        }}
+        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      >
+        <motion.span
+          className="text-sm font-bold"
+          style={{ fontFamily: "var(--font-red-hat-mono), monospace" }}
+          animate={{
+            color: isCentered ? "#e4fe7b" : "rgba(10,10,10,0.25)",
+          }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          {service.num}
+        </motion.span>
+      </motion.div>
+
+      {/* Content */}
+      <div ref={contentRef} className="md:ml-[76px]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+        >
+          <span className="service-num text-[#e83043] mb-3 block">
+            Service {service.num}
+          </span>
+          <h3 className="text-2xl sm:text-3xl md:text-[40px] font-bold tracking-[-0.02em] text-[#0a0a0a] leading-tight mb-4">
+            {service.title}
+          </h3>
+          <p className="hero-mono text-[15px] text-[#605f5f] leading-relaxed mb-6 max-w-[560px]">
+            {service.desc}
+          </p>
+
+          {/* Sub-services grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-6">
+            {service.items.map((item, ii) => (
+              <motion.div
+                key={ii}
+                initial={{ opacity: 0, y: 15 }}
+                animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+                transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 + ii * 0.04 }}
+                className="flex items-center gap-2.5 text-sm text-[#605f5f] group cursor-default py-1"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e4fe7b] shrink-0" />
+                <span className="group-hover:text-[#0a0a0a] transition-colors">{item}</span>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* View Service button */}
+          <motion.a
+            href="#contact"
+            className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-[#0a0a0a]/80 transition-colors"
+            initial={{ opacity: 0, y: 10 }}
+            animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1], delay: 0.6 }}
+          >
+            View Service
+            <ArrowRight className="w-4 h-4" />
+          </motion.a>
+        </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -584,6 +694,7 @@ const MARQUEE_ITEMS = [
 export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeService, setActiveService] = useState(0);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 50);
@@ -927,127 +1038,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════ 7. SERVICES — Agevia-style horizontal scroll ═══════ */}
-      <section id="services" className="relative">
-        {/* Section header — sits above the scroll */}
-        <div className="bg-[#f0ece6] pt-20 pb-10 sm:pt-24 sm:pb-12 md:pt-28 md:pb-14 px-6">
-          <div className="max-w-[1200px] mx-auto">
-            <FadeIn className="max-w-[650px]">
-              <AccentDecor />
-              <SectionLabel>Our Services</SectionLabel>
-              <SectionHeading className="mb-5">
-                No running around for different experts. We handle it all.
-              </SectionHeading>
-              <p className="text-base sm:text-[17px] text-[#605f5f] leading-relaxed">
-                From content creation to AI automation, we offer the full spectrum of digital services your brand needs to grow.
-              </p>
-            </FadeIn>
+      {/* ═══════ 7. SERVICES — Vertical Timeline ═══════ */}
+      <section id="services" className="py-20 sm:py-24 md:py-28 px-6 bg-[#f0ece6] relative overflow-hidden">
+        <DecorOrb color="#e4fe7b" size={300} top="-100px" right="-50px" className="z-0" />
+        <DecorOrb color="#f7a49e" size={250} top="50%" left="-80px" className="z-0" />
+
+        <div className="max-w-[1200px] mx-auto relative z-10">
+          <FadeIn className="max-w-[650px] mb-14">
+            <AccentDecor />
+            <SectionLabel>Our Services</SectionLabel>
+            <SectionHeading className="mb-5">
+              No running around for different experts. We handle it all.
+            </SectionHeading>
+            <p className="text-base sm:text-[17px] text-[#605f5f] leading-relaxed">
+              From content creation to AI automation, we offer the full spectrum of digital services your brand needs to grow.
+            </p>
+          </FadeIn>
+
+          {/* Timeline steps */}
+          <div className="relative">
+            {SERVICES.map((s, i) => (
+              <ServiceStepItem
+                key={s.num}
+                service={s}
+                index={i}
+                totalSteps={SERVICES.length}
+                onInView={setActiveService}
+              />
+            ))}
           </div>
         </div>
-
-        {/* Horizontal scroll container — each service fills full viewport */}
-        <div className="services-scroll flex overflow-x-auto snap-x snap-mandatory" style={{ scrollPaddingTop: "0px" }}>
-          {SERVICES.map((s, idx) => (
-            <div
-              key={s.num}
-              className="services-slide flex-shrink-0 w-full snap-start snap-always"
-            >
-              <div className="min-h-[85vh] flex items-center bg-[#0a0a0a] relative overflow-hidden">
-                {/* Subtle gradient orb per slide */}
-                <DecorOrb
-                  color={idx % 2 === 0 ? "#e4fe7b" : "#f7a49e"}
-                  size={400}
-                  top={idx % 2 === 0 ? "-100px" : "auto"}
-                  bottom={idx % 2 === 0 ? "auto" : "-100px"}
-                  right="-100px"
-                  className="z-0"
-                />
-
-                <div className="max-w-[1200px] mx-auto px-6 sm:px-12 md:px-16 w-full relative z-10 py-16">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    {/* LEFT — Text content */}
-                    <div>
-                      <span className="service-num text-[#e4fe7b] text-sm mb-4 block">
-                        Service {s.num}
-                      </span>
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.02em] text-white leading-tight mb-5">
-                        {s.title}
-                      </h3>
-                      <p className="hero-mono text-[15px] sm:text-base text-white/50 leading-relaxed mb-8 max-w-[480px]">
-                        {s.desc}
-                      </p>
-
-                      {/* Decorative line */}
-                      <div className="w-full h-px bg-gradient-to-r from-white/10 via-white/20 to-transparent mb-8" />
-
-                      {/* 9 numbered sub-services */}
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-8">
-                        {s.items.map((item, ii) => (
-                          <li
-                            key={ii}
-                            className="flex items-start gap-3 text-sm text-white/60 hover:text-white/90 transition-colors cursor-default group"
-                          >
-                            <span className="service-num text-[#e4fe7b] mt-px shrink-0">
-                              {(ii + 1).toString().padStart(2, "0")}
-                            </span>
-                            <span className="border-b border-dashed border-white/10 group-hover:border-[#e4fe7b]/40 pb-px transition-colors">
-                              {item}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* View Service button */}
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-2 bg-[#e4fe7b] text-[#0a0a0a] font-semibold text-sm px-6 py-3 rounded-full hover:bg-[#daff75] transition-colors btn-shimmer"
-                      >
-                        View Service
-                        <ArrowRight className="w-4 h-4" />
-                      </a>
-                    </div>
-
-                    {/* RIGHT — Service image */}
-                    <div className="hidden lg:block">
-                      <div className="relative">
-                        <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
-                          <img
-                            src={s.img}
-                            alt={s.title}
-                            className="w-full h-[420px] object-cover"
-                          />
-                          {/* Image overlay gradient */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 via-transparent to-transparent rounded-2xl" />
-                        </div>
-                        {/* Floating number badge */}
-                        <div className="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-[#e4fe7b] flex items-center justify-center shadow-lg">
-                          <span className="font-bold text-[#0a0a0a] text-xl" style={{ fontFamily: "var(--font-red-hat-mono), monospace" }}>
-                            {s.num}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Slide counter */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-                  {SERVICES.map((_, i) => (
-                    <span
-                      key={i}
-                      className={`block rounded-full transition-all duration-300 ${
-                        i === idx
-                          ? "w-8 h-2 bg-[#e4fe7b]"
-                          : "w-2 h-2 bg-white/20 hover:bg-white/40"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
+
 
       {/* ═══════ 8. PROCESS ═══════ */}
       <section id="process" className="py-20 sm:py-24 md:py-28 px-6 bg-[#f4f2ee] relative overflow-hidden">
