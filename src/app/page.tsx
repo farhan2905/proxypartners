@@ -213,10 +213,10 @@ function ServiceStepItem({ service, index, totalSteps, onInView }: {
   }, [isCentered, index, onInView]);
 
   return (
-    <div ref={ref} className="relative py-8 sm:py-10">
+    <div ref={ref} className="relative py-6 sm:py-10">
       {/* Connector line to next step */}
       {index < totalSteps - 1 && (
-        <div className="hidden md:block absolute left-[23px] top-[52px] bottom-0 w-px">
+        <div className="absolute left-[15px] sm:left-[23px] top-[44px] sm:top-[52px] bottom-0 w-px">
           <div className="absolute inset-0 bg-[#0a0a0a]/8" />
           <motion.div
             className="absolute top-0 left-0 w-full bg-[#0a0a0a]/50"
@@ -229,10 +229,10 @@ function ServiceStepItem({ service, index, totalSteps, onInView }: {
 
       {/* Circle indicator */}
       <motion.div
-        className="hidden md:flex absolute left-0 top-1 w-12 h-12 rounded-full border-2 items-center justify-center z-10"
+        className="flex absolute left-0 top-1 w-8 h-8 sm:w-12 sm:h-12 rounded-full border-2 items-center justify-center z-10"
         initial={{ scale: 0.85, borderColor: "rgba(10,10,10,0.12)", backgroundColor: "transparent" }}
         animate={isCentered ? {
-          scale: 1.2,
+          scale: 1.1,
           borderColor: "#0a0a0a",
           backgroundColor: "#0a0a0a",
         } : {
@@ -243,7 +243,7 @@ function ServiceStepItem({ service, index, totalSteps, onInView }: {
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
       >
         <motion.span
-          className="text-sm font-bold"
+          className="text-[10px] sm:text-sm font-bold"
           style={{ fontFamily: "var(--font-red-hat-mono), monospace" }}
           animate={{
             color: isCentered ? "#e4fe7b" : "rgba(10,10,10,0.25)",
@@ -255,33 +255,33 @@ function ServiceStepItem({ service, index, totalSteps, onInView }: {
       </motion.div>
 
       {/* Content */}
-      <div ref={contentRef} className="md:ml-[76px]">
+      <div ref={contentRef} className="ml-12 sm:ml-[76px]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
         >
-          <span className="service-num text-[#e83043] mb-3 block">
+          <span className="service-num text-[#e83043] mb-2 sm:mb-3 block text-xs sm:text-[13px]">
             Service {service.num}
           </span>
-          <h3 className="text-2xl sm:text-3xl md:text-[40px] font-bold tracking-[-0.02em] text-[#0a0a0a] leading-tight mb-4">
+          <h3 className="text-xl sm:text-2xl md:text-[40px] font-bold tracking-[-0.02em] text-[#0a0a0a] leading-tight mb-3 sm:mb-4">
             {service.title}
           </h3>
-          <p className="hero-mono text-[15px] text-[#605f5f] leading-relaxed mb-6 max-w-[560px]">
+          <p className="hero-mono text-[13px] sm:text-[15px] text-[#605f5f] leading-relaxed mb-4 sm:mb-6 max-w-[560px]">
             {service.desc}
           </p>
 
           {/* Sub-services grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 sm:gap-2.5 mb-4 sm:mb-6">
             {service.items.map((item, ii) => (
               <motion.div
                 key={ii}
                 initial={{ opacity: 0, y: 15 }}
                 animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
                 transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 + ii * 0.04 }}
-                className="flex items-center gap-2.5 text-sm text-[#605f5f] group cursor-default py-1"
+                className="flex items-center gap-2 sm:gap-2.5 text-xs sm:text-sm text-[#605f5f] group cursor-default py-0.5 sm:py-1"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e4fe7b] shrink-0" />
+                <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#e4fe7b] shrink-0" />
                 <span className="group-hover:text-[#0a0a0a] transition-colors">{item}</span>
               </motion.div>
             ))}
@@ -290,7 +290,7 @@ function ServiceStepItem({ service, index, totalSteps, onInView }: {
           {/* View Service button */}
           <motion.a
             href="#contact"
-            className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-[#0a0a0a]/80 transition-colors"
+            className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-[#0a0a0a]/80 transition-colors"
             initial={{ opacity: 0, y: 10 }}
             animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1], delay: 0.6 }}

@@ -114,3 +114,30 @@ Stage Summary:
 - 6 services (Brand Strategy, Content Creation, Digital Marketing, Web & App Dev, AI & Automation, Data Analytics)
 - Each service reveals one-by-one as user scrolls, with circles and connecting lines animating
 - Build compiles with zero errors, dev server running on port 3000
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Make the vertical timeline services section work on mobile — show circles, lines, and scroll animations on all screen sizes
+
+Work Log:
+- Removed `hidden md:block` from connector line container (was desktop-only, now visible on all screens)
+- Removed `hidden md:flex` from circle indicator (was desktop-only, now visible on all screens)
+- Made circle responsive: `w-8 h-8 sm:w-12 sm:h-12` (32px mobile, 48px desktop)
+- Made connector line position responsive: `left-[15px] sm:left-[23px]` to center under circles
+- Made connector line start position responsive: `top-[44px] sm:top-[52px]`
+- Made circle text responsive: `text-[10px] sm:text-sm`
+- Adjusted circle scale animation: `scale: 1.1` (was 1.2, better for smaller mobile circles)
+- Made content margin responsive: `ml-12 sm:ml-[76px]`
+- Made all text sizes responsive in service items (title, description, sub-items)
+- Made sub-service dot size responsive: `w-1 h-1 sm:w-1.5 sm:h-1.5`
+- Made View Service button responsive: `text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3`
+- Adjusted vertical padding on step containers: `py-6 sm:py-10`
+- Build compiles successfully with zero errors
+
+Stage Summary:
+- Services vertical timeline now fully responsive — works identically on mobile and desktop
+- Mobile circles are 32px with 10px text, desktop circles are 48px with 14px text
+- All connector lines visible on mobile, centered under each circle
+- Scroll-activated circle fill animation works on all screen sizes
+- All typography and spacing scales appropriately for mobile screens
