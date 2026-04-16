@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -9,12 +9,22 @@ const inter = Inter({
   display: "swap",
 });
 
+const redHatMono = Red_Hat_Mono({
+  variable: "--font-red-hat-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "ALBATROS. — Marketing Agency",
+  title: "ALBATROS. — Content, Marketing, Development & AI",
   description:
-    "We take your big ideas and turn them into clear, winning strategies. From brand strategy to full-scale execution, we're here every step of the way.",
+    "We think, you grow. Full-spectrum digital agency handling content creation, marketing strategy, web development, AI solutions, and growth consulting for ambitious brands.",
   keywords: [
     "marketing agency",
+    "content creation",
+    "web development",
+    "AI solutions",
     "brand strategy",
     "digital marketing",
     "growth consulting",
@@ -25,9 +35,9 @@ export const metadata: Metadata = {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
   },
   openGraph: {
-    title: "ALBATROS. — Marketing Agency",
+    title: "ALBATROS. — Content, Marketing, Development & AI",
     description:
-      "We think, you grow — that's the deal. Premium marketing strategies for ambitious brands.",
+      "We think, you grow — that's the deal. Full-spectrum digital partner for ambitious brands.",
     type: "website",
   },
 };
@@ -39,7 +49,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <body className={`${inter.variable} antialiased`}>{children}</body>
+      <body className={`${inter.variable} ${redHatMono.variable} antialiased`}>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

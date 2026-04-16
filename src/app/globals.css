@@ -99,7 +99,7 @@ html {
 }
 
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 35s linear infinite;
 }
 
 /* Fade in animation */
@@ -114,16 +114,19 @@ html {
   }
 }
 
-/* Glass card utility */
+/* ────────────────────── Glass Utilities ────────────────────── */
+
+/* Refined glass card */
 .glass-card {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 20px;
-  box-shadow: rgba(104, 99, 80, 0.1) 0px 4px 16px 0px;
+  box-shadow: rgba(104, 99, 80, 0.08) 0px 4px 16px 0px;
 }
 
+/* Glass card dark */
 .glass-card-dark {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
@@ -131,6 +134,25 @@ html {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 16px 0px;
+}
+
+/* Glass card with warm glow */
+.glass-card-warm {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow: rgba(224, 215, 198, 0.5) 0px 1px 20px 0px;
+}
+
+/* Glass card hover with lift */
+.glass-card-hover {
+  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: rgba(104, 99, 80, 0.2) 0px 20px 40px 0px;
 }
 
 /* Glass nav */
@@ -144,9 +166,208 @@ html {
   );
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+.glass-nav.scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
-/* Selection color */
+/* ────────────────────── Noise Texture ────────────────────── */
+
+.noise-bg::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.03;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+.noise-overlay-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ────────────────────── Progressive Blur ────────────────────── */
+
+.progressive-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.progressive-blur-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ────────────────────── Decorative Accents ────────────────────── */
+
+.accent-decor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.accent-decor::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: #e4fe7b;
+}
+.accent-decor::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #e4fe7b;
+}
+
+/* Gradient section dividers */
+.section-fade-top {
+  position: relative;
+}
+.section-fade-top::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, var(--fade-to, #f4f2ee));
+  pointer-events: none;
+}
+
+/* ────────────────────── Typography ────────────────────── */
+
+/* Service number in Red Hat Mono */
+.service-num {
+  font-family: var(--font-red-hat-mono), monospace;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #999;
+}
+
+/* Hero subtitle in Red Hat Mono */
+.hero-mono {
+  font-family: var(--font-red-hat-mono), monospace;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.6;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #0a0a0a 0%, #506556 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ────────────────────── Effects ────────────────────── */
+
+/* Warm glow shadow for light elements */
+.glow-warm {
+  box-shadow: rgba(224, 215, 198, 0.5) 0px 1px 20px 0px;
+}
+
+/* Shimmer button effect */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+.btn-shimmer:hover::after {
+  left: 100%;
+}
+
+/* Floating decorative orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ────────────────────── Accordion Override ────────────────────── */
+
+[data-state="open"] > .accordion-content {
+  animation: accordion-down 200ms ease-out;
+}
+[data-state="closed"] > .accordion-content {
+  animation: accordion-up 200ms ease-out;
+}
+
+/* ────────────────────── Blog Card ────────────────────── */
+
+.blog-img-overlay {
+  position: relative;
+  overflow: hidden;
+}
+.blog-img-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 10, 10, 0.6) 100%);
+}
+
+/* ────────────────────── Marquee Edge Fades ────────────────────── */
+
+.marquee-container {
+  position: relative;
+  overflow: hidden;
+}
+.marquee-container::before,
+.marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-container::before {
+  left: 0;
+  background: linear-gradient(90deg, #ede9e6, transparent);
+}
+.marquee-container::after {
+  right: 0;
+  background: linear-gradient(-90deg, #ede9e6, transparent);
+}
+
+/* ────────────────────── Selection Color ────────────────────── */
+
 ::selection {
   background: #e4fe7b;
   color: #0a0a0a;
