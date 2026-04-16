@@ -288,8 +288,9 @@ const PHILOSOPHY = [
 const SERVICES = [
   {
     num: "01",
-    title: "Brand Strategy & Identity",
-    desc: "We build brand foundations that resonate with your audience and stand the test of time.",
+    title: "Brand Strategy",
+    desc: "We turn your vision into a clear, step-by-step plan so you know exactly what to do to start, grow, and succeed.",
+    img: "/svc-brand.png",
     items: [
       "Brand identity design",
       "Brand messaging & voice",
@@ -297,12 +298,16 @@ const SERVICES = [
       "Market positioning",
       "Competitive analysis",
       "Brand audit & refresh",
+      "Brand architecture",
+      "Naming & taglines",
+      "Brand book creation",
     ],
   },
   {
     num: "02",
     title: "Content Creation",
-    desc: "Stories that captivate, educate, and convert — tailored to your audience and platform.",
+    desc: "We take care of the creative work so you can focus on the exciting part — building your business and connecting with your audience.",
+    img: "/svc-content.png",
     items: [
       "Copywriting & storytelling",
       "Video production",
@@ -310,12 +315,16 @@ const SERVICES = [
       "Social media content",
       "Blog & articles",
       "Email newsletters",
+      "Whitepapers & e-books",
+      "Podcast production",
+      "Content strategy",
     ],
   },
   {
     num: "03",
     title: "Digital Marketing",
-    desc: "Data-driven campaigns that reach the right people at the right time and drive real results.",
+    desc: "We dig deep into your market so you can make smart decisions based on facts, not guesswork.",
+    img: "/svc-marketing.png",
     items: [
       "SEO optimization",
       "Paid advertising (PPC)",
@@ -323,12 +332,16 @@ const SERVICES = [
       "Email marketing",
       "Marketing automation",
       "Conversion optimization",
+      "Retargeting campaigns",
+      "Influencer marketing",
+      "Marketing analytics",
     ],
   },
   {
     num: "04",
     title: "Web & App Development",
-    desc: "Websites and applications that look stunning, perform flawlessly, and scale with your business.",
+    desc: "We help you look great, sound great, and get noticed — so your business stands out for all the right reasons.",
+    img: "/svc-webdev.png",
     items: [
       "UI/UX design",
       "Frontend development",
@@ -336,12 +349,16 @@ const SERVICES = [
       "E-commerce solutions",
       "Performance optimization",
       "Maintenance & support",
+      "Mobile app development",
+      "CMS integration",
+      "Cloud deployment",
     ],
   },
   {
     num: "05",
     title: "AI & Automation",
-    desc: "Leverage artificial intelligence to automate workflows, gain insights, and stay ahead of the curve.",
+    desc: "We make the technology side of business simple, clear, and stress-free with cutting-edge AI solutions.",
+    img: "/svc-ai.png",
     items: [
       "AI-powered chatbots",
       "Process automation",
@@ -349,12 +366,16 @@ const SERVICES = [
       "Content generation (AI)",
       "Custom AI solutions",
       "AI integration & training",
+      "Machine learning models",
+      "Natural language processing",
+      "AI workflow design",
     ],
   },
   {
     num: "06",
     title: "Data Analytics",
-    desc: "Turn your data into actionable insights that drive smarter decisions and measurable growth.",
+    desc: "We stick around after the launch to guide, improve, and help you keep growing without the overwhelm.",
+    img: "/svc-analytics.png",
     items: [
       "Dashboard & reporting",
       "A/B testing",
@@ -362,32 +383,9 @@ const SERVICES = [
       "KPI tracking",
       "ROI measurement",
       "Market intelligence",
-    ],
-  },
-  {
-    num: "07",
-    title: "Growth Consulting",
-    desc: "Strategic guidance for businesses ready to scale — from market expansion to revenue optimization.",
-    items: [
-      "Growth strategy",
-      "Market expansion",
-      "Partnership development",
-      "Revenue optimization",
-      "Go-to-market planning",
-      "Fundraising support",
-    ],
-  },
-  {
-    num: "08",
-    title: "Ongoing Support",
-    desc: "We stick around after launch — continuously optimizing, improving, and helping you grow.",
-    items: [
-      "Monthly strategy reviews",
-      "Performance monitoring",
-      "Content refreshes",
-      "Technical maintenance",
-      "Team training",
-      "Priority support",
+      "Data visualization",
+      "Funnel analysis",
+      "Customer segmentation",
     ],
   },
 ];
@@ -929,40 +927,125 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════ 7. SERVICES ═══════ */}
-      <section id="services" className="py-20 sm:py-24 md:py-28 px-6 bg-[#f0ece6]">
-        <div className="max-w-[1200px] mx-auto">
-          <FadeIn className="max-w-[650px] mb-14">
-            <AccentDecor />
-            <SectionLabel>Our Services</SectionLabel>
-            <SectionHeading className="mb-5">
-              No running around for different experts. We handle it all.
-            </SectionHeading>
-            <p className="text-base sm:text-[17px] text-[#605f5f] leading-relaxed">
-              From content creation to AI automation, we offer the full spectrum of digital services your brand needs to grow.
-            </p>
-          </FadeIn>
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((s) => (
-              <StaggerItem key={s.num}>
-                <div className="glass-card-warm glass-card-hover p-6 sm:p-7 h-full flex flex-col">
-                  <span className="service-num mb-3">{s.num}</span>
-                  <h3 className="text-lg sm:text-[19px] font-semibold text-[#0a0a0a] mb-2 leading-snug">
-                    {s.title}
-                  </h3>
-                  <p className="text-[14px] text-[#605f5f] leading-relaxed mb-5">{s.desc}</p>
-                  <ul className="space-y-2.5 mt-auto">
-                    {s.items.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm text-[#0a0a0a]/70 hover:text-[#0a0a0a] transition-colors">
-                        <Check className="w-3.5 h-3.5 text-[#e83043] shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+      {/* ═══════ 7. SERVICES — Agevia-style horizontal scroll ═══════ */}
+      <section id="services" className="relative">
+        {/* Section header — sits above the scroll */}
+        <div className="bg-[#f0ece6] pt-20 pb-10 sm:pt-24 sm:pb-12 md:pt-28 md:pb-14 px-6">
+          <div className="max-w-[1200px] mx-auto">
+            <FadeIn className="max-w-[650px]">
+              <AccentDecor />
+              <SectionLabel>Our Services</SectionLabel>
+              <SectionHeading className="mb-5">
+                No running around for different experts. We handle it all.
+              </SectionHeading>
+              <p className="text-base sm:text-[17px] text-[#605f5f] leading-relaxed">
+                From content creation to AI automation, we offer the full spectrum of digital services your brand needs to grow.
+              </p>
+            </FadeIn>
+          </div>
+        </div>
+
+        {/* Horizontal scroll container — each service fills full viewport */}
+        <div className="services-scroll flex overflow-x-auto snap-x snap-mandatory" style={{ scrollPaddingTop: "0px" }}>
+          {SERVICES.map((s, idx) => (
+            <div
+              key={s.num}
+              className="services-slide flex-shrink-0 w-full snap-start snap-always"
+            >
+              <div className="min-h-[85vh] flex items-center bg-[#0a0a0a] relative overflow-hidden">
+                {/* Subtle gradient orb per slide */}
+                <DecorOrb
+                  color={idx % 2 === 0 ? "#e4fe7b" : "#f7a49e"}
+                  size={400}
+                  top={idx % 2 === 0 ? "-100px" : "auto"}
+                  bottom={idx % 2 === 0 ? "auto" : "-100px"}
+                  right="-100px"
+                  className="z-0"
+                />
+
+                <div className="max-w-[1200px] mx-auto px-6 sm:px-12 md:px-16 w-full relative z-10 py-16">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                    {/* LEFT — Text content */}
+                    <div>
+                      <span className="service-num text-[#e4fe7b] text-sm mb-4 block">
+                        Service {s.num}
+                      </span>
+                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.02em] text-white leading-tight mb-5">
+                        {s.title}
+                      </h3>
+                      <p className="hero-mono text-[15px] sm:text-base text-white/50 leading-relaxed mb-8 max-w-[480px]">
+                        {s.desc}
+                      </p>
+
+                      {/* Decorative line */}
+                      <div className="w-full h-px bg-gradient-to-r from-white/10 via-white/20 to-transparent mb-8" />
+
+                      {/* 9 numbered sub-services */}
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-8">
+                        {s.items.map((item, ii) => (
+                          <li
+                            key={ii}
+                            className="flex items-start gap-3 text-sm text-white/60 hover:text-white/90 transition-colors cursor-default group"
+                          >
+                            <span className="service-num text-[#e4fe7b] mt-px shrink-0">
+                              {(ii + 1).toString().padStart(2, "0")}
+                            </span>
+                            <span className="border-b border-dashed border-white/10 group-hover:border-[#e4fe7b]/40 pb-px transition-colors">
+                              {item}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* View Service button */}
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-2 bg-[#e4fe7b] text-[#0a0a0a] font-semibold text-sm px-6 py-3 rounded-full hover:bg-[#daff75] transition-colors btn-shimmer"
+                      >
+                        View Service
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
+
+                    {/* RIGHT — Service image */}
+                    <div className="hidden lg:block">
+                      <div className="relative">
+                        <div className="rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+                          <img
+                            src={s.img}
+                            alt={s.title}
+                            className="w-full h-[420px] object-cover"
+                          />
+                          {/* Image overlay gradient */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 via-transparent to-transparent rounded-2xl" />
+                        </div>
+                        {/* Floating number badge */}
+                        <div className="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-[#e4fe7b] flex items-center justify-center shadow-lg">
+                          <span className="font-bold text-[#0a0a0a] text-xl" style={{ fontFamily: "var(--font-red-hat-mono), monospace" }}>
+                            {s.num}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+
+                {/* Slide counter */}
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                  {SERVICES.map((_, i) => (
+                    <span
+                      key={i}
+                      className={`block rounded-full transition-all duration-300 ${
+                        i === idx
+                          ? "w-8 h-2 bg-[#e4fe7b]"
+                          : "w-2 h-2 bg-white/20 hover:bg-white/40"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

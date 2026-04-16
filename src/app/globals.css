@@ -328,7 +328,39 @@ html {
   animation: accordion-up 200ms ease-out;
 }
 
-/* ────────────────────── Blog Card ────────────────────── */
+/* ────────────────────── Services Horizontal Scroll ────────────────────── */
+
+.services-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.services-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.services-slide {
+  scroll-snap-align: start;
+}
+
+/* Smooth service sub-item hover line animation */
+.services-scroll li span:last-child {
+  position: relative;
+}
+.services-scroll li span:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #e4fe7b;
+  transition: width 0.3s ease;
+}
+.services-scroll li:hover span:last-child::after {
+  width: 100%;
+}
 
 .blog-img-overlay {
   position: relative;
